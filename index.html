@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paris:French Fashion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Paris Fashion</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark</button></li>
+    </ul>
+    </nav>
+
+    <!-- Hero Section (Home) -->
+    <header id="home" class="hero">
+        <h1>Paris fashion week-the era of timeless fashion</h1>
+        <p>Paris Fashion Week is the world's most celebrated showcase of style, where top fashion houses and rising designers unveil their latest collections on the runways of Paris.</p>
+        <a href="#about" class="btn">Learn More</a>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2>About This Fashion Week</h2>
+        <p>Held twice a year in the French capital, Paris Fashion Week brings together legendary houses like Chanel, Dior, and Louis Vuitton alongside emerging talent.</p>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="container alt-bg">
+        <h2>What It Offers</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Runway Shows</h3>
+                <p>Designers present their latest collections to a global audience.</p>
+            </div>
+            <div class="service-card">
+                <h3>Buying & Business</h3>
+                <p>Showrooms connect brands with international retailers and buyers.</p>
+            </div>
+            <div class="service-card">
+                <h3>Media & Networking</h3>
+                <p>Press, stylists, and industry professionals meet and collaborate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container">
+        <h2>Contact Me</h2>
+        <p>Email: swethasj2007@gmail.com</p>
+        <p>Phone: +91 7904709413</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Swetha S J. Built for ApnoAI Internship Task 1.</p>
+    </footer>
+    <script>
+    const toggle = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+        try { localStorage.setItem("theme", theme); } catch (e) {}
+    }
+
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(saved || (prefersDark ? "dark" : "light"));
+
+    toggle.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+</script>
+</body>
+</html>
